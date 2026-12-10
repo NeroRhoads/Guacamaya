@@ -8,8 +8,12 @@ import pathlib
 import re
 import sys
 
-APP_ID = "gonzalo.guacamaya"
+APP_ID = "org.fossify.guacamaya"  # debe empezar con "org.fossify." (ver nota abajo)
 NOMBRE = "Guacamaya"
+# Nota: la libreria Fossify Commons revisa que el ID empiece con "org.fossify.".
+# Si no, muestra "fake version" al azar, bloquea el selector de color despues
+# de 50 aperturas y se salta los permisos de tarjeta SD/OTG. Por eso el ID es
+# org.fossify.guacamaya (distinto de org.fossify.gallery, no choca con ella).
 
 raiz = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 res = raiz / "app/src/main/res"
