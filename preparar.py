@@ -37,7 +37,16 @@ t, n = re.subn(r"(?m)^APP_ID=.*$", f"APP_ID={APP_ID}", t)
 if n != 1:
     falla("no encontre APP_ID en gradle.properties")
 escribir(gp, t)
-print(f"[1] APP_ID = {APP_ID}")
+# Fossify saca el namespace (paquete del codigo: R, BuildConfig, databinding)
+# del mismo APP_ID; se deja fijo en el original para que el codigo compile.
+bg = raiz / "app/build.gradle.kts"
+t = leer(bg)
+t, n = re.subn(r'namespace\s*=\s*project\.property\("APP_ID"\)\.toString\(\)',
+               'namespace = "org.fossify.gallery"', t)
+if n != 1 and 'namespace = "org.fossify.gallery"' not in t:
+    falla("no encontre la linea namespace en app/build.gradle.kts")
+escribir(bg, t)
+print(f"[1] APP_ID = {APP_ID} (namespace sigue org.fossify.gallery)")
 
 # 2. Alias de colores del icono: la libreria Commons arma el nombre con el ID
 #    de la app ("<ID>.activities.SplashActivity.Red"), asi que los alias deben
